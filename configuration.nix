@@ -1,12 +1,10 @@
 { config, pkgs, lib, ... }:
-
 {
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       <home-manager/nixos>
     ];
-
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
@@ -20,7 +18,6 @@
     networkmanager-openvpn
     ];
   };
-
   time.timeZone = "Europe/Moscow";
   i18n.defaultLocale = "en_US.UTF-8";
   i18n.extraLocaleSettings = {
@@ -36,7 +33,13 @@
   services.gnome.core-developer-tools.enable = false;
   environment.gnome.excludePackages = with pkgs; [ gnome-tour gnome-user-docs ];
   services.flatpak.enable = true;
-  
+  systemd.services.flatpak-repo = {
+    wantedBy = [ "multi-user.target" ];
+    path = [ pkgs.flatpak ];
+    script = ''
+      flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+    '';
+  };
  services.xserver.xkb = {
   layout = "us,ru";
   };
@@ -55,26 +58,20 @@
     foot.enable = true;
     zsh.enable = true;
     };
-
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    #media-session.enable = true;
   };
-
   users.users.npilosov = {
     isNormalUser = true;
     description = "npilosov";
     extraGroups = [ "networkmanager" "wheel" ];
     shell = pkgs.zsh;
     };
- 
   home-manager.users.npilosov = import "/home/npilosov/.config/home-manager/home.nix";
-
-  # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
   nix.settings.auto-optimise-store = true;
   nix.gc = {
@@ -95,24 +92,12 @@
     dockerCompat = true;
   };
   programs.nix-ld.enable = true;
-
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
   environment.systemPackages = with pkgs; [
   git
   ];
   security.pki.certificates = [
     (builtins.readFile /tmp/rutube.crt)
   ];
-  # programs.ssh.package = pkgs.dropbear;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #  enableSSHSupport = true;
-  #   pinentryPackage = pkgs.pinentry-curses;
-  #};
-
-  # services.openssh.enable = true;
   system.stateVersion = "25.05";
-
 }
 
