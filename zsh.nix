@@ -34,6 +34,7 @@
       # Custom prompt: [systemtime](currentlocation) $
       setopt PROMPT_SUBST
       PROMPT='[%T](%~) $ '
+      export PATH="$HOME/.local/bin:$PATH"
     '';
   };
 }

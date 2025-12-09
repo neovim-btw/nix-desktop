@@ -25,6 +25,7 @@ in
     mpv
     dropbear
     gitui
+    distrobox
     ripgrep
     openssl
     fzf
@@ -34,6 +35,7 @@ in
     amneziawg-go
     amneziawg-tools
     lf
+    nautilus
     autotiling-rs
     qutebrowser
     rsync
