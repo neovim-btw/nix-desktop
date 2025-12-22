@@ -16,6 +16,7 @@ in
     ./foot.nix
     nixvim.homeModules.nixvim
     ./nixvim.nix
+    ./work.nix  # Comment out this line for home machines
   ];
   home.username = "npilosov";
   home.homeDirectory = "/home/npilosov";
@@ -30,6 +31,7 @@ in
     openssl
     fzf
     btop
+    ansible-lint
     p7zip
     fastfetch
     amneziawg-go

@@ -5,7 +5,6 @@
     enable = true;
     enableCompletion = true;
     
-    # Just the three plugins you asked for
     plugins = [
       {
         name = "zsh-autosuggestions";
@@ -24,17 +23,18 @@
       }
     ];
     
-    # SSH agent auto-add (same as your fish config)
     initContent = ''
       ssh-add -l &>/dev/null
       if [ $? -eq 1 ]; then
         ssh-add ~/.ssh/id_ed25519 2>/dev/null
       fi
       
-      # Custom prompt: [systemtime](currentlocation) $
       setopt PROMPT_SUBST
       PROMPT='[%T](%~) $ '
-      export PATH="$HOME/.local/bin:$PATH"
     '';
+    
+    shellAliases = {
+      run0 = "run0 --background=";
+    };
   };
 }
