@@ -1,6 +1,11 @@
 { config, pkgs, lib, ... }:
 
 {
+  programs.fzf = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+
   programs.zsh = {
     enable = true;
     enableCompletion = true;
@@ -24,6 +29,18 @@
     ];
     
     initContent = ''
+      # Completion tuning
+      zstyle ':completion:*' menu select
+      zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+      zstyle ':completion:*' group-name ""
+      zstyle ':completion:*' verbose yes
+      zstyle ':completion:*' use-cache on
+      zstyle ':completion:*' cache-path ~/.zsh/.zcompcache
+      zstyle ':completion:*' completer _extensions _complete _approximate
+      setopt AUTO_MENU
+      setopt COMPLETE_IN_WORD
+      setopt MENU_COMPLETE
+
       ssh-add -l &>/dev/null
       if [ $? -eq 1 ]; then
         ssh-add ~/.ssh/id_ed25519 2>/dev/null
@@ -35,6 +52,7 @@
     
     shellAliases = {
       run0 = "run0 --background=";
+      nixos-rb = "run0 --pty nixos-rebuild switch --flake /etc/nixos#nixos";
     };
   };
 }

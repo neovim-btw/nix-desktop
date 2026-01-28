@@ -3,9 +3,12 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      <home-manager/nixos>
-      ./work.nix  # Comment out this line for home machines
+      ./work.nix
     ];
+  #system.nixos-init.enable = true;
+  #system.etc.overlay.enable = true;
+  #services.userborn.enable = true;
+  #boot.initrd.systemd.enable = true;
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
@@ -21,28 +24,17 @@
   };
   hardware.graphics.enable = true;
   zramSwap.enable = true;
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
-  services.gnome.core-apps.enable = false;
-  services.gnome.core-developer-tools.enable = false;
-  environment.gnome.excludePackages = with pkgs; [ gnome-tour gnome-user-docs ];
-  services.flatpak.enable = true;
-  systemd.services.flatpak-repo = {
-    wantedBy = [ "multi-user.target" ];
-    path = [ pkgs.flatpak ];
-    script = ''
-      flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-    '';
-  };
+  fonts.fontconfig = {
+      allowBitmaps = true;
+      useEmbeddedBitmaps = true;
+    };
+ programs.zsh.enable = true;
+ programs.sway.enable = true;
+ services.displayManager.ly.enable = true;
  services.xserver.xkb = {
   layout = "us,ru";
   };
   security.sudo.enable = false;
-  programs = {
-    sway.enable = true;
-    foot.enable = true;
-    zsh.enable = true;
-    };
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
@@ -55,12 +47,15 @@
     description = "npilosov";
     extraGroups = [ "networkmanager" "wheel" ];
     shell = pkgs.zsh;
+    hashedPassword = "$6$9G6EMinq94/YJUr6$/Epb34W0sFhMotQvnPNNu2Etg7kIi3SMUmZ.YHE9XlOxz1Uoukgm0Bo3FJyMbBjqCoa4sDfoZl7YAFcVndEwI/";
     };
-  home-manager.users.npilosov = import "/home/npilosov/.config/home-manager/home.nix";
-  
+    
   nixpkgs.config.allowUnfree = true;
 
-  nix.settings.auto-optimise-store = true;
+  nix.settings = {
+    auto-optimise-store = true;
+    experimental-features = [ "nix-command" "flakes" ];
+  };
   nix.gc = {
     automatic = true;
     dates = "weekly";
@@ -69,7 +64,8 @@
   system.autoUpgrade.enable = true;
   virtualisation.podman.enable = true;
   environment.systemPackages = with pkgs; [
-  git
   ];
+  hardware.bluetooth.enable = true;
+  programs.steam.enable = true;
   system.stateVersion = "25.05";
 }

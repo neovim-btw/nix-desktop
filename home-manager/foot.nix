@@ -10,8 +10,11 @@ in
 
     settings = {
       main = {
-        font = "Adwaita Mono:size=12";
+        # Terminus bitmap font - available sizes: 6x12, 8x14, 8x16, 10x20, 11x22, 12x24, 14x28, 16x32
+        font = "Terminus:size=15:antialias=false";
         term = "xterm-256color";
+        dpi-aware = "no";  # Use exact pixel sizes for bitmap fonts
+        shell = "${pkgs.zsh}/bin/zsh";
       };
 
       scrollback = {

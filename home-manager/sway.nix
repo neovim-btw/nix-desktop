@@ -12,11 +12,11 @@ in
     in {
       modifier = mod;
       terminal = "footclient";
-      menu = "wmenu-run -i -f 'Adwaita Mono 11' -N '#${gruvbox.fg1}' -n '#${gruvbox.bg0_hard}' -M '#${gruvbox.fg1}' -m '#${gruvbox.bg0_hard}' -S '#${gruvbox.fg1}' -s '#${gruvbox.bg0_hard}'";
+      menu = "wmenu-run -i -f 'Terminus (TTF) 12' -N '#${gruvbox.fg2}' -n '#${gruvbox.bg0_hard}' -M '#${gruvbox.fg2}' -m '#${gruvbox.bg1}' -S '#${gruvbox.fg1}' -s '#${gruvbox.bg2}'";
       
       fonts = {
-        names = [ "Adwaita Mono" ];
-        size = 11.0;
+        names = [ "Terminus (TTF)" ];
+        size = 12.0;
       };
       
       colors = {
@@ -72,7 +72,7 @@ in
       keybindings = lib.mkOptionDefault {
         # Application launchers
         "${mod}+Return" = "exec footclient";
-        "${mod}+d"      = "exec wmenu-run -i -f 'Adwaita Mono 11' -N '#${gruvbox.fg1}' -n '#${gruvbox.bg0_hard}' -M '#${gruvbox.fg1}' -m '#${gruvbox.bg0_hard}' -S '#${gruvbox.fg1}' -s '#${gruvbox.bg0_hard}'";
+        "${mod}+d"      = "exec wmenu-run -i -f 'Terminus (TTF) 12' -N '#${gruvbox.fg2}' -n '#${gruvbox.bg0_hard}' -M '#${gruvbox.fg2}' -m '#${gruvbox.bg1}' -S '#${gruvbox.fg1}' -s '#${gruvbox.bg2}'";
         
         # System control
         "${mod}+Shift+r" = "reload";

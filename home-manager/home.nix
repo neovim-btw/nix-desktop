@@ -1,19 +1,16 @@
-{ config, pkgs, ... }:
+{ config, pkgs, nixvim, ... }:
 
 let
   theme = import ./theme.nix;
   gruvbox = theme.gruvbox;
-  
-  nixvim = import (builtins.fetchGit {
-    url = "https://github.com/nix-community/nixvim";
-  });
+
 in
 {
-  imports = [ 
+  imports = [
     ./sway.nix
-    ./niri.nix
     ./zsh.nix
     ./foot.nix
+    ./qutebrowser.nix
     nixvim.homeModules.nixvim
     ./nixvim.nix
     ./work.nix  # Comment out this line for home machines
@@ -21,14 +18,18 @@ in
   home.username = "npilosov";
   home.homeDirectory = "/home/npilosov";
   home.packages = with pkgs; [
-    ungoogled-chromium
-    librewolf
+    terminus_font       # Bitmap PCF/OTB for crisp rendering
+    terminus_font_ttf   # TTF version as fallback
+  # librewolf
     mpv
+    godot
     dropbear
+    sshfs		
     gitui
     distrobox
     ripgrep
     openssl
+    yamlfmt
     fzf
     btop
     ansible-lint
@@ -36,21 +37,24 @@ in
     fastfetch
     amneziawg-go
     amneziawg-tools
+    go
+    emptty
     lf
     nautilus
     autotiling-rs
-    qutebrowser
     rsync
     opencode
-    ptyxis
     nmap
     traceroute
     netcat
     uv
     tldr
     wl-clipboard
-    fuzzel
   ];
+
+  home.sessionVariables = {
+    SHELL = "${pkgs.zsh}/bin/zsh";
+  };
   
   programs.git = {
     enable = true;
@@ -70,6 +74,29 @@ in
       };
     };
   };
+
+  fonts.fontconfig = {
+    enable = true;
+    defaultFonts = {
+      monospace = [ "Terminus" "Terminus (TTF)" ];
+    };
+  };
+  
+  # Fontconfig for crisp bitmap font rendering
+  xdg.configFile."fontconfig/conf.d/10-terminus-bitmap.conf".text = ''
+    <?xml version="1.0"?>
+    <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+    <fontconfig>
+      <!-- Disable antialiasing for Terminus bitmap font -->
+      <match target="font">
+        <test name="family" compare="contains"><string>Terminus</string></test>
+        <edit name="antialias" mode="assign"><bool>false</bool></edit>
+        <edit name="hinting" mode="assign"><bool>true</bool></edit>
+        <edit name="hintstyle" mode="assign"><const>hintfull</const></edit>
+        <edit name="embeddedbitmap" mode="assign"><bool>true</bool></edit>
+      </match>
+    </fontconfig>
+  '';
 
   home.stateVersion = "25.11";
   programs.home-manager.enable = true;
