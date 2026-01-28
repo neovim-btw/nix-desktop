@@ -4,6 +4,8 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./work.nix
+      ./gaming.nix
+      ./minecraft-server.nix
     ];
   #system.nixos-init.enable = true;
   #system.etc.overlay.enable = true;
@@ -66,6 +68,5 @@
   environment.systemPackages = with pkgs; [
   ];
   hardware.bluetooth.enable = true;
-  programs.steam.enable = true;
   system.stateVersion = "25.05";
 }

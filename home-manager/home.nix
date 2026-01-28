@@ -11,6 +11,7 @@ in
     ./zsh.nix
     ./foot.nix
     ./qutebrowser.nix
+    ./mpv.nix
     nixvim.homeModules.nixvim
     ./nixvim.nix
     ./work.nix  # Comment out this line for home machines
@@ -21,8 +22,8 @@ in
     terminus_font       # Bitmap PCF/OTB for crisp rendering
     terminus_font_ttf   # TTF version as fallback
   # librewolf
-    mpv
     godot
+    vkbasalt
     dropbear
     sshfs		
     gitui
