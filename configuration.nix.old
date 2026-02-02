@@ -1,0 +1,105 @@
+{ config, pkgs, ... }:
+
+{
+  imports = [
+    ./hardware-configuration.nix
+    <home-manager/nixos>
+  ];
+
+  boot = {
+    loader = {
+      systemd-boot.enable = true;
+      efi.canTouchEfiVariables = true;
+    };
+    kernelPackages = pkgs.linuxPackages_latest;
+  };
+  swapDevices = [ ];
+  networking = {
+    hostName = "nixos";
+    networkmanager.enable = false;
+    wireless.iwd.enable = true;
+    useNetworkd = true;
+    firewall.enable = false;
+  };
+
+  systemd.network.enable = true;
+
+  time.timeZone = "Europe/Moscow";
+  i18n.defaultLocale = "en_US.UTF-8";
+
+  fileSystems."/mnt/data" = {
+    device = "/dev/disk/by-uuid/32d98f02-a7be-4d59-b951-e7c68fc1c7cf";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
+
+   zramSwap = {
+    enable = true;
+    memoryPercent = 75;
+    algorithm = "zstd";
+  };
+  security.rtkit.enable = true;
+  hardware.bluetooth.enable = true;
+  services.displayManager.ly.enable = true;
+  services.seatd.enable = true;
+  services.openssh.enable = true;
+  services.desktopManager.gnome.enable = true;
+  programs = {
+    sway.enable = true;
+    foot.enable = true;
+    };
+
+  users.users.nestor = {
+    isNormalUser = true;
+    description = "nestor";
+    extraGroups = [ "wheel" "adbusers" "seat" ];
+    packages = with pkgs; [ claude-code ];
+  };
+
+  xdg.portal = {
+    enable = true;
+    wlr.enable = true;
+    };
+  nixpkgs.config.allowUnfree = true;
+  programs.niri.enable = true;
+  environment = {
+    systemPackages = with pkgs; [
+    nano
+    ];
+    sessionVariables = {
+      ENABLE_VKBASALT = "1";
+      WLR_LIBSEAT_BACKEND = "seatd";
+    };
+  };
+  programs.steam.enable = true;
+    services.minecraft-server = {
+    package = pkgs.papermc;
+    enable = true;
+    eula = true;
+    declarative = true;
+    jvmOpts = "-Xms6G -Xmx6G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1MixedGCCountTarget=4";
+    serverProperties = {
+      online-mode = false;
+      view-distance = 20;
+      simulation-distance = 12;
+    "enable-rcon" = true;
+    "rcon.password" = "5566";
+    "rcon.port" = 25575;
+    };
+  };
+  services.ollama.enable = true;
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    users.nestor = import /home/nestor/.config/home-manager/home.nix;
+    };
+  nix.optimise.automatic = true;
+  nix.optimise.dates = [ "weekly" ];
+  nix.gc = {
+  automatic = true;
+  dates = "weekly";
+  options = "--delete-older-than 7d";
+  };
+  system.autoUpgrade.enable = true;
+  system.stateVersion = "25.05";
+}

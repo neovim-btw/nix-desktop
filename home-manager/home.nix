@@ -8,20 +8,20 @@ in
 {
   imports = [
     ./sway.nix
-    ./zsh.nix
+    ./bash.nix
     ./foot.nix
     ./qutebrowser.nix
     ./mpv.nix
     nixvim.homeModules.nixvim
     ./nixvim.nix
-    ./work.nix  # Comment out this line for home machines
+    ./work.nix
   ];
   home.username = "npilosov";
   home.homeDirectory = "/home/npilosov";
   home.packages = with pkgs; [
-    terminus_font       # Bitmap PCF/OTB for crisp rendering
-    terminus_font_ttf   # TTF version as fallback
-  # librewolf
+    terminus_font
+    terminus_font_ttf
+    prismlauncher
     godot
     vkbasalt
     dropbear
@@ -29,8 +29,12 @@ in
     gitui
     distrobox
     ripgrep
+    rtorrent
     openssl
     yamlfmt
+    bat
+    eza
+    dust
     fzf
     btop
     ansible-lint
@@ -39,9 +43,7 @@ in
     amneziawg-go
     amneziawg-tools
     go
-    emptty
     lf
-    nautilus
     autotiling-rs
     rsync
     opencode
@@ -53,10 +55,6 @@ in
     wl-clipboard
   ];
 
-  home.sessionVariables = {
-    SHELL = "${pkgs.zsh}/bin/zsh";
-  };
-  
   programs.git = {
     enable = true;
     settings.user.name = "npilosov";
@@ -83,7 +81,6 @@ in
     };
   };
   
-  # Fontconfig for crisp bitmap font rendering
   xdg.configFile."fontconfig/conf.d/10-terminus-bitmap.conf".text = ''
     <?xml version="1.0"?>
     <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
@@ -98,7 +95,11 @@ in
       </match>
     </fontconfig>
   '';
-
+ services.udiskie = {
+   enable = true;
+   automount = true;
+   tray = "never";
+ };
   home.stateVersion = "25.11";
   programs.home-manager.enable = true;
 }
