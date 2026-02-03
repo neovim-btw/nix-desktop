@@ -25,11 +25,15 @@
     networkConfig.DHCP = "ipv4";
   };
 
-  services.resolved.enable = true;
-  services.resolved.extraConfig = ''
-    DNS = 9.9.9.9
-  '';
-
+  services.resolved = {
+    enable = true;
+    dnsovertls = "opportunistic";
+    dnssec = "allow-downgrade";
+    extraConfig = ''
+      DNS = 9.9.9.9 149.112.112.112
+      FallbackDNS = 9.9.9.10 149.112.112.10
+    '';
+  };
   environment.etc."iwd/Home2_5.psk".text = ''
     [Security]
     Passphrase=Qazxsw1020

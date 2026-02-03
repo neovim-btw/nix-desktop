@@ -33,7 +33,6 @@
   };
 
   programs.sway.enable = true;
-  programs.bash.completion.enable = true;
 
   services.displayManager.ly.enable = true;
   services.seatd.enable = true;
@@ -57,8 +56,9 @@
     description = "npilosov";
     extraGroups = [ "networkmanager" "wheel" "adbusers" "seat" ];
     hashedPassword = "$6$9G6EMinq94/YJUr6$/Epb34W0sFhMotQvnPNNu2Etg7kIi3SMUmZ.YHE9XlOxz1Uoukgm0Bo3FJyMbBjqCoa4sDfoZl7YAFcVndEwI/";
+    shell = pkgs.zsh;
   };
-
+  programs.zsh.enable = true;
   nixpkgs.config.allowUnfree = true;
 
   nix.settings = {

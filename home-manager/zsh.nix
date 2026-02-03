@@ -52,7 +52,8 @@
     
     shellAliases = {
       run0 = "run0 --background=";
-      nixos-rb = "run0 --pty nixos-rebuild switch --flake /etc/nixos#nixos";
+      cat = "bat --no-pager";
+      ls = "eza";
     };
   };
 }

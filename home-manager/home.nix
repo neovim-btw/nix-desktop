@@ -8,7 +8,7 @@ in
 {
   imports = [
     ./sway.nix
-    ./bash.nix
+    ./zsh.nix
     ./foot.nix
     ./qutebrowser.nix
     ./mpv.nix
