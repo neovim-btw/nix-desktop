@@ -1,14 +1,12 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, username, ... }:
 
 {
   imports = [
     ./hardware-configuration.nix
     ./networking.nix
     ./openvpn-work.nix
-    ./disks.nix
     ./work.nix
     ./gaming.nix
-    ./minecraft-server.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
@@ -51,9 +49,9 @@
   security.sudo.enable = false;
   security.rtkit.enable = true;
 
-  users.users.npilosov = {
+  users.users.${username} = {
     isNormalUser = true;
-    description = "npilosov";
+    description = username;
     extraGroups = [ "networkmanager" "wheel" "adbusers" "seat" ];
     hashedPassword = "$6$9G6EMinq94/YJUr6$/Epb34W0sFhMotQvnPNNu2Etg7kIi3SMUmZ.YHE9XlOxz1Uoukgm0Bo3FJyMbBjqCoa4sDfoZl7YAFcVndEwI/";
     shell = pkgs.zsh;

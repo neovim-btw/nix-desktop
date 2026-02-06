@@ -55,20 +55,31 @@ in
     wl-clipboard
   ];
 
-  programs.git = {
+ programs.git = {
     enable = true;
     settings.user.name = "npilosov";
     settings.user.email = "npilosov@rutube.ru";
   };
-  
+  programs.delta = {
+   enable = true;
+   enableGitIntegration = true;
+   options = {
+    navigate = true;
+      side-by-side = true;
+      line-numbers = true; };
+      };
+ 
+  services.ssh-agent.enable = true; 
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
     matchBlocks = {
       "*" = {
         extraOptions = {
-          StrictHostKeyChecking = "no";
-          UserKnownHostsFile = "/dev/null";
+	  AddKeysToAgent = "yes";
+	  IdentityFile = "~/.ssh/id_ed25519";
+          StrictHostKeyChecking = "accept-new";
+          UserKnownHostsFile = "~/.ssh/known_hosts";
         };
       };
     };

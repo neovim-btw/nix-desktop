@@ -26,9 +26,10 @@
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.extraSpecialArgs = { inherit nixvim; };
-	  home-manager.users.${username} = import ./home-manager/home.nix;
+          home-manager.users.${username} = import ./home-manager/home.nix;
         }
       ];
+      specialArgs = { inherit nixvim username; };
     };
 
     homeConfigurations."${username}@${hostname}" = home-manager.lib.homeManagerConfiguration {
@@ -36,7 +37,7 @@
         inherit system;
         config.allowUnfree = true;
       };
-      extraSpecialArgs = { inherit nixvim; };
+      extraSpecialArgs = { inherit nixvim username; };
       modules = [ ./home-manager/home.nix ];
     };
   };
