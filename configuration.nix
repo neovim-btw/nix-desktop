@@ -24,7 +24,7 @@
   hardware.bluetooth.enable = true;
 
   zramSwap.enable = true;
-
+  programs.adb.enable = true;
   fonts.fontconfig = {
     allowBitmaps = true;
     useEmbeddedBitmaps = true;

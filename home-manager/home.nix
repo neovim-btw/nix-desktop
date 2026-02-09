@@ -22,6 +22,7 @@ in
     terminus_font
     terminus_font_ttf
     prismlauncher
+    magic-wormhole
     godot
     vkbasalt
     dropbear
