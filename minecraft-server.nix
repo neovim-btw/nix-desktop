@@ -7,7 +7,20 @@
     eula = true;
     openFirewall = true;
     declarative = true;
-    jvmOpts = "-Xms6G -Xmx6G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1MixedGCCountTarget=4";
+
+    jvmOpts = builtins.concatStringsSep " " [
+      "-Xms3G"
+      "-Xmx3G"
+      "-XX:+UseZGC"
+      "-XX:+ZGenerational"
+      "-XX:+UnlockExperimentalVMOptions"
+      "-XX:+DisableExplicitGC"
+      "-XX:+AlwaysPreTouch"
+      "-XX:+ParallelRefProcEnabled"
+      "-XX:-UseCompressedOops"
+      "-Dlog4j2.formatMsgNoLookups=true"
+    ];
+
     serverProperties = {
       online-mode = false;
       server-port = 25565;

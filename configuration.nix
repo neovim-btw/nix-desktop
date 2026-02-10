@@ -14,8 +14,9 @@
   boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.extraModulePackages = with config.boot.kernelPackages; [ amneziawg ];
   boot.kernelParams = [
-    "quiet"
+    "quiet" "splash"
   ];
+  boot.consoleLogLevel = 0;
 
   time.timeZone = "Europe/Moscow";
   i18n.defaultLocale = "en_US.UTF-8";
