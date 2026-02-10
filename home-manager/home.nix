@@ -40,6 +40,9 @@ in
     btop
     ansible-lint
     p7zip
+    unzip
+    unrar
+    zstd
     fastfetch
     amneziawg-go
     amneziawg-tools

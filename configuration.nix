@@ -13,6 +13,9 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.extraModulePackages = with config.boot.kernelPackages; [ amneziawg ];
+  boot.kernelParams = [
+    "quiet"
+  ];
 
   time.timeZone = "Europe/Moscow";
   i18n.defaultLocale = "en_US.UTF-8";
@@ -69,6 +72,7 @@
     options = "--delete-older-than-7d";
   };
   system.autoUpgrade.enable = true;
+  system.autoUpgrade.flake = "path:/home/npilosov/nix-desktop";
 
   virtualisation.podman.enable = true;
 

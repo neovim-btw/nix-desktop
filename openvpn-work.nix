@@ -52,6 +52,7 @@ in
 {
   environment.systemPackages = [
     pkgs.openvpn
+    pkgs.claude-code
     openvpnWork
   ];
 }

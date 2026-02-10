@@ -36,9 +36,6 @@ in
 {
   programs.nix-ld.enable = true;
   security.pki.certificates = [ rutubeCert ];
-  networking.networkmanager.plugins = with pkgs; [
-  networkmanager-openvpn
-  ];
   services.gnome.gcr-ssh-agent.enable = false;
   programs.ssh.startAgent = true;
 }
