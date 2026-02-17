@@ -23,8 +23,11 @@ in
     terminus_font_ttf
     prismlauncher
     magic-wormhole
+    python3
     godot
     vkbasalt
+    tg
+    ansible_2_16
     dropbear
     sshfs		
     gitui
@@ -52,6 +55,7 @@ in
     rsync
     opencode
     nmap
+    molecule
     traceroute
     netcat
     uv
