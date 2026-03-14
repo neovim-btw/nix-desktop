@@ -20,7 +20,7 @@
   let
     system = "x86_64-linux";
     username = "npilosov";
-    theme = import ./theme.nix;
+    theme = import ./modules/theme.nix;
 
     allModules = [
       # Core
@@ -53,9 +53,9 @@
 
       # Gaming
       ./modules/gaming/gaming.nix
-      ./modules/gaming/minecraft-server.nix
 
       # Server
+      ./modules/server/minecraft-server.nix
       ./modules/server/cache-builder.nix
       ./modules/server/caddy.nix
       ./modules/server/conduit.nix

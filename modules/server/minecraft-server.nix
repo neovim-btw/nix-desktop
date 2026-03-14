@@ -1,7 +1,7 @@
 { config, pkgs, lib, ... }:
 
 let
-  cfg = config.roles.gaming;
+  cfg = config.roles.server;
 in
 {
   config = lib.mkIf cfg {
@@ -38,7 +38,7 @@ in
     systemd.services.minecraft-server = {
       wants = ["network-online.target"];
       after = ["network-online.target"];
-      wantedBy = lib.mkForce [];
+      wantedBy = [ "multi-user.target" ];
     };
   };
 }
