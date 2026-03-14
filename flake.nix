@@ -25,6 +25,7 @@
     allModules = [
       # Core
       ./modules/core/boot.nix
+      ./modules/core/kernel.nix
       ./modules/core/containers.nix
       ./modules/core/networking.nix
       ./modules/core/nix.nix

@@ -8,6 +8,20 @@
   home-manager.users.${username} = {
     programs.rtorrent.enable = true;
     programs.home-manager.enable = true;
+    programs.bat.enable = true;
+    programs.btop.enable = true;
+    programs.eza.enable = true;
+    programs.fastfetch.enable = true;
+    programs.jq.enable = true;
+    programs.lf.enable = true;
+    programs.ripgrep.enable = true;
+
+    programs.tealdeer = {
+      enable = true;
+      settings = {
+        updates.auto_update = true;
+      };
+    };
 
     home.packages = with pkgs; [
       amneziawg-go
@@ -16,7 +30,6 @@
       dust
       impala
       jellyfin-mpv-shim
-      nerd-fonts.terminess-ttf
       p7zip
       sops
       tg

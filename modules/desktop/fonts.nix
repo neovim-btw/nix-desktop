@@ -5,6 +5,8 @@ let
 in
 {
   config = lib.mkIf cfg {
+    fonts.packages = [ pkgs.nerd-fonts.terminess-ttf ];
+
     fonts.fontconfig = {
       allowBitmaps = true;
       useEmbeddedBitmaps = true;
