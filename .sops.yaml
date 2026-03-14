@@ -1,0 +1,10 @@
+keys:
+  # Generate with: sudo nix-shell -p age --run "age-keygen -o /var/lib/sops-nix/key.txt"
+  # Then copy the public key here
+  - &primary age1wtle9uexcsksgdjnlju9pphzaqded8ktq3tpejgpc7gfvs22vvwq6ewdx3
+
+creation_rules:
+  - path_regex: secrets/secrets\.yaml$
+    key_groups:
+      - age:
+          - *primary

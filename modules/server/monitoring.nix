@@ -1,0 +1,108 @@
+{ config, pkgs, lib, ... }:
+
+let
+  cfg = config.roles.server;
+in
+{
+  config = lib.mkIf cfg {
+    services.victoriametrics = {
+      enable = true;
+      listenAddress = "127.0.0.1:8428";
+      retentionPeriod = "12";
+    };
+
+    services.victorialogs = {
+      enable = true;
+      listenAddress = "127.0.0.1:9428";
+    };
+
+    services.opentelemetry-collector = {
+      enable = true;
+      package = pkgs.opentelemetry-collector-contrib;
+      settings = {
+        receivers = {
+          hostmetrics = {
+            collection_interval = "15s";
+            scrapers = {
+              cpu = {};
+              disk = {};
+              filesystem = {};
+              load = {};
+              memory = {};
+              network = {};
+              paging = {};
+              processes = {};
+            };
+          };
+          prometheus = {
+            config = {
+              scrape_configs = [
+                {
+                  job_name = "victoriametrics";
+                  scrape_interval = "15s";
+                  static_configs = [{
+                    targets = [ "127.0.0.1:8428" ];
+                  }];
+                }
+              ];
+            };
+          };
+          journald = {
+            all = true;
+          };
+        };
+        processors = {
+          batch = {};
+        };
+        exporters = {
+          prometheusremotewrite = {
+            endpoint = "http://127.0.0.1:8428/api/v1/write";
+          };
+          loki = {
+            endpoint = "http://127.0.0.1:9428/insert/jsonline";
+          };
+        };
+        service = {
+          pipelines = {
+            metrics = {
+              receivers = [ "hostmetrics" "prometheus" ];
+              processors = [ "batch" ];
+              exporters = [ "prometheusremotewrite" ];
+            };
+            logs = {
+              receivers = [ "journald" ];
+              processors = [ "batch" ];
+              exporters = [ "loki" ];
+            };
+          };
+        };
+      };
+    };
+
+    services.grafana = {
+      enable = true;
+      settings = {
+        server = {
+          http_addr = "127.0.0.1";
+          http_port = 3000;
+        };
+      };
+      provision = {
+        enable = true;
+        datasources.settings.datasources = [
+          {
+            name = "VictoriaMetrics";
+            type = "prometheus";
+            url = "http://127.0.0.1:8428";
+            isDefault = true;
+          }
+          {
+            name = "VictoriaLogs";
+            type = "loki";
+            url = "http://127.0.0.1:9428";
+          }
+        ];
+      };
+    };
+  };
+}

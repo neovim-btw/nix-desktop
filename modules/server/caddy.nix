@@ -1,0 +1,54 @@
+{ config, lib, ... }:
+
+let
+  cfg = config.roles.server;
+in
+{
+  config = lib.mkIf cfg {
+    services.caddy = {
+      enable = true;
+      virtualHosts."transmission.nestor.dns.navy".extraConfig = ''
+        encode zstd gzip
+        reverse_proxy http://127.0.0.1:9091
+      '';
+      virtualHosts."navidrome.nestor.dns.navy".extraConfig = ''
+        encode zstd gzip
+        reverse_proxy http://127.0.0.1:4533
+      '';
+      virtualHosts."jellyfin.nestor.dns.navy".extraConfig = ''
+        encode zstd gzip
+        reverse_proxy http://127.0.0.1:8096 {
+          header_up X-Real-IP {remote_host}
+          header_up X-Forwarded-For {remote_host}
+          header_up X-Forwarded-Proto {scheme}
+        }
+      '';
+      virtualHosts."matrix.nestor.dns.navy".extraConfig = ''
+        encode zstd gzip
+
+        handle /.well-known/matrix/server {
+          header Content-Type application/json
+          respond `{"m.server": "matrix.nestor.dns.navy:443"}`
+        }
+
+        handle /.well-known/matrix/client {
+          header Content-Type application/json
+          header Access-Control-Allow-Origin *
+          respond `{"m.homeserver": {"base_url": "https://matrix.nestor.dns.navy"}}`
+        }
+
+        reverse_proxy /_matrix/* http://127.0.0.1:6167 {
+          header_up X-Real-IP {remote_host}
+        }
+      '';
+      virtualHosts."cache.nestor.dns.navy".extraConfig = ''
+        encode zstd gzip
+        reverse_proxy http://127.0.0.1:5000
+      '';
+      virtualHosts."grafana.nestor.dns.navy".extraConfig = ''
+        encode zstd gzip
+        reverse_proxy http://127.0.0.1:3000
+      '';
+    };
+  };
+}
