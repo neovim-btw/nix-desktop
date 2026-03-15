@@ -12,6 +12,7 @@
 
   nix.settings = {
     auto-optimise-store = true;
+    max-jobs = "auto";
     experimental-features = [ "nix-command" "flakes" ];
     substituters = [ "https://cache.nestor.dns.navy" ];
     trusted-public-keys = [ "heimdall:KTW8Z8exzNRwu4jx58Cx3Ph4Ho+zah9YUqMFm/nbwms=" ];

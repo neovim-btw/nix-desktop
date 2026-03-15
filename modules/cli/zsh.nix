@@ -32,6 +32,8 @@
         '';
       shellAliases = {
         run0 = "run0 --background=";
+        cp = "cp --progress";
+        mv = "mv --progress";
       };
     };
   };

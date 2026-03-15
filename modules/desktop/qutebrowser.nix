@@ -10,6 +10,10 @@ in
     programs.qutebrowser = {
       enable = true;
 
+      searchEngines = {
+        DEFAULT = "https://html.duckduckgo.com/html/?q={}";
+      };
+
       settings = {
         qt.args = [
           "disk-cache-dir=/run/user/1000/qutebrowser-cache"
@@ -18,7 +22,21 @@ in
           "enable-zero-copy"
           "enable-features=VaapiVideoDecoder,VaapiVideoEncoder"
           "ignore-gpu-blocklist"
+          "renderer-process-limit=4"
         ];
+
+        session.lazy_restore = true;
+
+        url.start_pages = "https://html.duckduckgo.com/";
+        url.default_page = "https://html.duckduckgo.com/";
+
+        content.blocking.enabled = true;
+        content.blocking.method = "adblock";
+        content.blocking.adblock.lists = [
+          "https://easylist.to/easylist/easylist.txt"
+          "https://easylist.to/easylist/easyprivacy.txt"
+        ];
+        content.dns_prefetch = false;
 
         spellcheck.languages = [];
 

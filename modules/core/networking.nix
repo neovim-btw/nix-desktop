@@ -28,6 +28,7 @@
   networking = {
     networkmanager.enable = false;
     useNetworkd = true;
+    firewall.enable = true;
     wireless.enable = false;
     wireless.iwd.enable = true;
     wireless.iwd.settings = {

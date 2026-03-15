@@ -1,9 +1,11 @@
 { username, ... }:
 
 {
-  programs.ssh.startAgent = true;
+  programs.ssh.startAgent = false;
 
   home-manager.users.${username} = {
+    services.ssh-agent.enable = true;
+
     programs.ssh = {
       enable = true;
       enableDefaultConfig = false;

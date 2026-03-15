@@ -23,7 +23,6 @@
     theme = import ./modules/theme.nix;
 
     allModules = [
-      # Core
       ./modules/core/boot.nix
       ./modules/core/kernel.nix
       ./modules/core/containers.nix
@@ -34,14 +33,12 @@
       ./modules/core/tty.nix
       ./modules/core/user.nix
 
-      # CLI
       ./modules/cli/git.nix
       ./modules/cli/nixvim.nix
       ./modules/cli/packages.nix
       ./modules/cli/ssh.nix
       ./modules/cli/zsh.nix
 
-      # Desktop
       ./modules/desktop/audio.nix
       ./modules/desktop/foot.nix
       ./modules/desktop/fonts.nix
@@ -51,10 +48,8 @@
       ./modules/desktop/sway.nix
       ./modules/desktop/usb.nix
 
-      # Gaming
       ./modules/gaming/gaming.nix
 
-      # Server
       ./modules/server/minecraft-server.nix
       ./modules/server/cache-builder.nix
       ./modules/server/caddy.nix
@@ -66,14 +61,11 @@
       ./modules/server/navidrome.nix
       ./modules/server/transmission.nix
 
-      # Work
       ./modules/work/openvpn-work.nix
       ./modules/work/work.nix
 
-      # Roles
       ./modules/roles
 
-      # Flake modules
       sops-nix.nixosModules.sops
       home-manager.nixosModules.home-manager
       {

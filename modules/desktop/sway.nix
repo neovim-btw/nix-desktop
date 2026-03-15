@@ -84,7 +84,6 @@ in
         padding-bottom = 8;
         result-spacing = 4;
         anchor = "top";
-        output = "";
         horizontal = false;
         hide-cursor = true;
         drun-launch = true;
@@ -267,7 +266,6 @@ in
         bars = [];
 
         startup = [
-          { command = "foot --server"; }
           { command = "autotiling-rs"; }
           { command = "swaymsg workspace I"; }
         ];

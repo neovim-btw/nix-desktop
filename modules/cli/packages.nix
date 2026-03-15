@@ -33,6 +33,7 @@
       p7zip
       sops
       tg
+      uutils-coreutils-noprefix
       wiremix
     ];
   };

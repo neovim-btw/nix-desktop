@@ -41,7 +41,6 @@ in
 
     security.pki.certificates = [ rutubeCert ];
     services.gnome.gcr-ssh-agent.enable = false;
-    programs.ssh.startAgent = true;
 
     home-manager.users.${username} = {
       home.packages = with pkgs; [
