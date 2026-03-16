@@ -102,6 +102,13 @@ in
             url = "http://127.0.0.1:9428";
           }
         ];
+        dashboards.settings.providers = [
+          {
+            name = "default";
+            type = "file";
+            options.path = ./grafana-dashboards;
+          }
+        ];
       };
     };
   };
