@@ -58,8 +58,8 @@ in
           prometheusremotewrite = {
             endpoint = "http://127.0.0.1:8428/api/v1/write";
           };
-          loki = {
-            endpoint = "http://127.0.0.1:9428/insert/jsonline";
+          otlphttp = {
+            endpoint = "http://127.0.0.1:9428/insert/opentelemetry";
           };
         };
         service = {
@@ -72,7 +72,7 @@ in
             logs = {
               receivers = [ "journald" ];
               processors = [ "batch" ];
-              exporters = [ "loki" ];
+              exporters = [ "otlphttp" ];
             };
           };
         };
