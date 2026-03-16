@@ -56,7 +56,7 @@
 
   services.sshguard = {
     enable = true;
-    attackThreshold = 10;
+    attack_threshold = 10;
     blocktime = 3600;
   };
   security.doas.enable = true;
