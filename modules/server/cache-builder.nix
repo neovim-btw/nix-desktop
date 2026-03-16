@@ -2,6 +2,7 @@
 
 let
   cfg = config.roles.nixCache;
+  flakePath = config.programs.nh.flake;
 in
 {
   config = lib.mkIf cfg {
@@ -12,7 +13,7 @@ in
         DynamicUser = true;
       };
       script = ''
-        cd /home/npilosov/nix-desktop
+        cd ${flakePath}
         ${pkgs.git}/bin/git pull
         ${pkgs.nix}/bin/nix build .#nixosConfigurations.desktop.config.system.build.toplevel --no-link
         ${pkgs.nix}/bin/nix build .#nixosConfigurations.laptop.config.system.build.toplevel --no-link

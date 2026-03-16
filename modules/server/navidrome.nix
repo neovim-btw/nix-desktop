@@ -16,5 +16,7 @@ in
         "LastFM.ApiKey" = "5ff7c358b16f2b0ab7815389e9d820ad";
       };
     };
+
+    users.users.navidrome.extraGroups = [ "media" ];
   };
 }

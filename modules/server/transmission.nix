@@ -25,6 +25,8 @@ in
       };
     };
 
+    users.users.transmission.extraGroups = [ "media" ];
+
     systemd.services.transmission.serviceConfig.BindPaths = [ "/media/downloads" "/media/films" "/media/music" ];
   };
 }

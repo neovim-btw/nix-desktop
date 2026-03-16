@@ -21,6 +21,6 @@ in
       ];
     };
 
-    users.users.jellyfin.extraGroups = [ "video" "render" ];
+    users.users.jellyfin.extraGroups = [ "video" "render" "media" ];
   };
 }

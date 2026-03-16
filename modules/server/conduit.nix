@@ -18,7 +18,7 @@ in
         allow_registration = true
         registration_token = "${config.sops.placeholder.matrix-registration-token}"
         allow_federation = true
-        trusted_servers = ["matrix.org"]
+        trusted_servers = []
 
         turn_uris = ["turn:matrix.nestor.dns.navy:3478?transport=udp", "turn:matrix.nestor.dns.navy:3478?transport=tcp"]
         turn_secret = "${config.sops.placeholder.turn-secret}"

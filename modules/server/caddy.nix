@@ -7,16 +7,21 @@ in
   config = lib.mkIf cfg {
     services.caddy = {
       enable = true;
+      extraConfig = ''
+        (common) {
+          encode zstd gzip
+        }
+      '';
       virtualHosts."transmission.nestor.dns.navy".extraConfig = ''
-        encode zstd gzip
+        import common
         reverse_proxy http://127.0.0.1:9091
       '';
       virtualHosts."navidrome.nestor.dns.navy".extraConfig = ''
-        encode zstd gzip
+        import common
         reverse_proxy http://127.0.0.1:4533
       '';
       virtualHosts."jellyfin.nestor.dns.navy".extraConfig = ''
-        encode zstd gzip
+        import common
         reverse_proxy http://127.0.0.1:8096 {
           header_up X-Real-IP {remote_host}
           header_up X-Forwarded-For {remote_host}
@@ -24,7 +29,7 @@ in
         }
       '';
       virtualHosts."matrix.nestor.dns.navy".extraConfig = ''
-        encode zstd gzip
+        import common
 
         handle /.well-known/matrix/server {
           header Content-Type application/json
@@ -42,11 +47,11 @@ in
         }
       '';
       virtualHosts."cache.nestor.dns.navy".extraConfig = ''
-        encode zstd gzip
+        import common
         reverse_proxy http://127.0.0.1:5000
       '';
       virtualHosts."grafana.nestor.dns.navy".extraConfig = ''
-        encode zstd gzip
+        import common
         reverse_proxy http://127.0.0.1:3000
       '';
     };
