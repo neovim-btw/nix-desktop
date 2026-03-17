@@ -19,7 +19,7 @@
   "links": [],
   "panels": [
     {
-      "datasource": "VictoriaLogs",
+      "datasource": {"type": "victoriametrics-logs-datasource", "uid": "VictoriaLogs"},
       "gridPos": {
         "h": 9,
         "w": 24,
@@ -45,7 +45,7 @@
       "type": "logs"
     },
     {
-      "datasource": "VictoriaLogs",
+      "datasource": {"type": "victoriametrics-logs-datasource", "uid": "VictoriaLogs"},
       "fieldConfig": {
         "defaults": {
           "unit": "short"

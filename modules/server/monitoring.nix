@@ -81,33 +81,29 @@ in
 
     services.grafana = {
       enable = true;
+      declarativePlugins = with pkgs.grafanaPlugins; [
+        victoriametrics-logs-datasource
+      ];
       settings = {
         server = {
           http_addr = "127.0.0.1";
           http_port = 3000;
         };
-        plugins = {
-          allow_loading_unsigned_plugins = "victorialogs-datasource";
-        };
       };
       provision = {
         enable = true;
-        plugins = [
-          {
-            name = "victorialogs-datasource";
-            url = "https://github.com/VictoriaMetrics/victorialogs-datasource/releases/download/v0.16.0/victorialogs-datasource-v0.16.0.zip";
-          }
-        ];
         datasources.settings.datasources = [
           {
             name = "VictoriaMetrics";
+            uid = "VictoriaMetrics";
             type = "prometheus";
             url = "http://127.0.0.1:8428";
             isDefault = true;
           }
           {
             name = "VictoriaLogs";
-            type = "victorialogs-datasource";
+            uid = "VictoriaLogs";
+            type = "victoriametrics-logs-datasource";
             url = "http://127.0.0.1:9428";
           }
         ];
