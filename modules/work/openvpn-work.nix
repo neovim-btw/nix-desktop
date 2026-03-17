@@ -2,6 +2,7 @@
 
 let
   cfg = config.roles.workstation;
+
   openvpnDnsScript = pkgs.writeShellScript "openvpn-resolved" ''
     set -euo pipefail
 
@@ -33,19 +34,47 @@ let
         ${pkgs.systemd}/bin/resolvectl dns "$dev" "''${dns_servers[@]}"
       fi
 
+      # Prefix domains with ~ for split DNS (only these domains use VPN DNS)
       if ((''${#search_domains[@]})); then
-        ${pkgs.systemd}/bin/resolvectl domain "$dev" "''${search_domains[@]}"
+        split_domains=()
+        for d in "''${search_domains[@]}"; do
+          split_domains+=("~$d")
+        done
+        ${pkgs.systemd}/bin/resolvectl domain "$dev" "''${split_domains[@]}"
       fi
 
-      ${pkgs.systemd}/bin/resolvectl default-route "$dev" yes
+      # Don't make VPN the default DNS route (split DNS)
+      ${pkgs.systemd}/bin/resolvectl default-route "$dev" false
     else
       ${pkgs.systemd}/bin/resolvectl revert "$dev"
     fi
   '';
 
+  vpnCredsPath = config.sops.secrets.vpn-password.path;
+
   openvpnWork = pkgs.writeShellScriptBin "openvpn-work" ''
-    exec run0 ${pkgs.openvpn}/sbin/openvpn \
+    set -euo pipefail
+
+    read -rsp "OTP: " otp
+    echo
+
+    creds=$(mktemp /tmp/vpn-creds.XXXXXX)
+    chmod 600 "$creds"
+
+    cleanup() {
+      rm -f "$creds"
+    }
+    trap cleanup EXIT
+
+    {
+      echo "$USER"
+      echo "$(cat ${vpnCredsPath})$otp"
+    } > "$creds"
+
+    run0 ${pkgs.openvpn}/sbin/openvpn \
       --config /home/npilosov/ovpn-f-gpmd.ovpn \
+      --auth-user-pass "$creds" \
+      --auth-nocache \
       --script-security 2 \
       --up ${openvpnDnsScript} \
       --down ${openvpnDnsScript}
@@ -53,6 +82,23 @@ let
 in
 {
   config = lib.mkIf cfg {
+    sops.secrets.vpn-password = {
+      key = "eap-password";
+      owner = config.users.users.npilosov.name;
+    };
+
+    # Allow running openvpn without password prompt
+    security.polkit.extraConfig = ''
+      polkit.addRule(function(action, subject) {
+        if (action.id === "org.freedesktop.systemd1.manage-units" &&
+            action.lookup("unit") &&
+            action.lookup("unit").indexOf("run-") === 0 &&
+            subject.user === "npilosov") {
+          return polkit.Result.YES;
+        }
+      });
+    '';
+
     environment.systemPackages = [
       pkgs.openvpn
       pkgs.claude-code

@@ -99,7 +99,7 @@ in
           {
             name = "VictoriaLogs";
             type = "loki";
-            url = "http://127.0.0.1:9428";
+            url = "http://127.0.0.1:9428/select/logsql";
           }
         ];
         dashboards.settings.providers = [
