@@ -54,13 +54,7 @@ in
           respond `{"m.server": "tuwunel.nestor.dns.navy:443"}`
         }
 
-        handle /.well-known/matrix/client {
-          header Content-Type application/json
-          header Access-Control-Allow-Origin *
-          respond `{"m.homeserver": {"base_url": "https://tuwunel.nestor.dns.navy"}}`
-        }
-
-        reverse_proxy /_matrix/* http://127.0.0.1:6168 {
+        reverse_proxy http://127.0.0.1:6168 {
           header_up X-Real-IP {remote_host}
         }
       '';
