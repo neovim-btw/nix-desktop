@@ -54,6 +54,7 @@
       ./modules/server/cache-builder.nix
       ./modules/server/caddy.nix
       ./modules/server/conduit.nix
+      ./modules/server/tuwunel.nix
       ./modules/server/coturn.nix
       ./modules/server/harmonia.nix
       ./modules/server/jellyfin.nix

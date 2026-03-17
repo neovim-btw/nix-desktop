@@ -9,6 +9,7 @@
     server = lib.mkEnableOption "server base (SSH hardening, headless)";
     mediaServer = lib.mkEnableOption "media server (Jellyfin, Navidrome, Transmission)";
     matrix = lib.mkEnableOption "Matrix server (Conduit, Coturn)";
+    matrixTuwunel = lib.mkEnableOption "Matrix server (Tuwunel) - testing";
     nixCache = lib.mkEnableOption "Nix binary cache (Harmonia, cache-builder)";
   };
 }

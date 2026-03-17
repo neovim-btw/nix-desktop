@@ -13,6 +13,7 @@
     server = true;
     mediaServer = true;
     matrix = true;
+    matrixTuwunel = true;
     nixCache = true;
   };
 

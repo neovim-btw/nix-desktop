@@ -46,6 +46,24 @@ in
           header_up X-Real-IP {remote_host}
         }
       '';
+      virtualHosts."tuwunel.nestor.dns.navy".extraConfig = ''
+        import common
+
+        handle /.well-known/matrix/server {
+          header Content-Type application/json
+          respond `{"m.server": "tuwunel.nestor.dns.navy:443"}`
+        }
+
+        handle /.well-known/matrix/client {
+          header Content-Type application/json
+          header Access-Control-Allow-Origin *
+          respond `{"m.homeserver": {"base_url": "https://tuwunel.nestor.dns.navy"}}`
+        }
+
+        reverse_proxy /_matrix/* http://127.0.0.1:6168 {
+          header_up X-Real-IP {remote_host}
+        }
+      '';
       virtualHosts."cache.nestor.dns.navy".extraConfig = ''
         import common
         reverse_proxy http://127.0.0.1:5000
