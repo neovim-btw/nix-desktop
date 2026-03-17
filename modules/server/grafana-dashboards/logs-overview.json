@@ -37,7 +37,7 @@
       },
       "targets": [
         {
-          "expr": "{}",
+          "expr": "*",
           "refId": "A"
         }
       ],
@@ -48,7 +48,7 @@
       "datasource": "VictoriaLogs",
       "fieldConfig": {
         "defaults": {
-          "unit": "logs"
+          "unit": "short"
         },
         "overrides": []
       },
@@ -68,12 +68,11 @@
       },
       "targets": [
         {
-          "expr": "sum(rate({}[5m]))",
-          "legendFormat": "logs per second",
+          "expr": "* | stats count() logs",
           "refId": "A"
         }
       ],
-      "title": "Log Rate",
+      "title": "Log Count",
       "type": "timeseries"
     }
   ],

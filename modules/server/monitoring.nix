@@ -86,9 +86,18 @@ in
           http_addr = "127.0.0.1";
           http_port = 3000;
         };
+        plugins = {
+          allow_loading_unsigned_plugins = "victorialogs-datasource";
+        };
       };
       provision = {
         enable = true;
+        plugins = [
+          {
+            name = "victorialogs-datasource";
+            url = "https://github.com/VictoriaMetrics/victorialogs-datasource/releases/download/v0.16.0/victorialogs-datasource-v0.16.0.zip";
+          }
+        ];
         datasources.settings.datasources = [
           {
             name = "VictoriaMetrics";
@@ -98,8 +107,8 @@ in
           }
           {
             name = "VictoriaLogs";
-            type = "loki";
-            url = "http://127.0.0.1:9428/select/logsql";
+            type = "victorialogs-datasource";
+            url = "http://127.0.0.1:9428";
           }
         ];
         dashboards.settings.providers = [
