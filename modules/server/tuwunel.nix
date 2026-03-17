@@ -35,7 +35,10 @@ in
       };
       settings.global.well_known = {
         client = "https://tuwunel.nestor.dns.navy";
-        livekit_url = "https://livekit.nestor.dns.navy";
+        rtc_transports = [{
+          type = "livekit";
+          livekit_service_url = "https://livekit.nestor.dns.navy/livekit/jwt";
+        }];
       };
     };
   };
