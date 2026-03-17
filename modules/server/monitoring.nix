@@ -89,20 +89,14 @@ in
       };
       provision = {
         enable = true;
-        datasources.settings = {
-          datasources = [
-            {
-              name = "VictoriaMetrics";
-              uid = "VictoriaMetrics";
-              type = "prometheus";
-              url = "http://127.0.0.1:8428";
-              isDefault = true;
-            }
-          ];
-          deleteDatasources = [
-            { name = "VictoriaLogs"; orgId = 1; }
-          ];
-        };
+        datasources.settings.datasources = [
+          {
+            name = "VictoriaMetrics";
+            type = "prometheus";
+            url = "http://127.0.0.1:8428";
+            isDefault = true;
+          }
+        ];
         dashboards.settings.providers = [
           {
             name = "default";
