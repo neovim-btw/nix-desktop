@@ -33,6 +33,10 @@ in
         ];
         turn_ttl = 86400;
       };
+      settings.global.well_known = {
+        client = "https://tuwunel.nestor.dns.navy";
+        livekit_url = "https://livekit.nestor.dns.navy";
+      };
     };
   };
 }

@@ -64,6 +64,15 @@ in
           header_up X-Real-IP {remote_host}
         }
       '';
+      virtualHosts."livekit.nestor.dns.navy".extraConfig = ''
+        # LiveKit SFU server
+        reverse_proxy http://127.0.0.1:7880
+
+        # lk-jwt-service for MatrixRTC
+        handle /_livekit/auth {
+          reverse_proxy http://127.0.0.1:8080
+        }
+      '';
       virtualHosts."cache.nestor.dns.navy".extraConfig = ''
         import common
         reverse_proxy http://127.0.0.1:5000
