@@ -81,9 +81,6 @@ in
 
     services.grafana = {
       enable = true;
-      declarativePlugins = with pkgs.grafanaPlugins; [
-        victoriametrics-logs-datasource
-      ];
       settings = {
         server = {
           http_addr = "127.0.0.1";
@@ -99,12 +96,6 @@ in
             type = "prometheus";
             url = "http://127.0.0.1:8428";
             isDefault = true;
-          }
-          {
-            name = "VictoriaLogs";
-            uid = "VictoriaLogs";
-            type = "victoriametrics-logs-datasource";
-            url = "http://127.0.0.1:9428";
           }
         ];
         dashboards.settings.providers = [
