@@ -60,7 +60,7 @@ in
       '';
       virtualHosts."livekit.nestor.dns.navy".extraConfig = ''
         # lk-jwt-service for MatrixRTC
-        handle /livekit/jwt/* {
+        handle_path /livekit/jwt/* {
           reverse_proxy http://127.0.0.1:8080
         }
 

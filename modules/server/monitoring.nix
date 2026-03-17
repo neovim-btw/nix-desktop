@@ -5,6 +5,13 @@ let
 in
 {
   config = lib.mkIf cfg {
+    services.prometheus.exporters.node = {
+      enable = true;
+      listenAddress = "127.0.0.1";
+      port = 9100;
+      enabledCollectors = [ "systemd" "hwmon" ];
+    };
+
     services.victoriametrics = {
       enable = true;
       listenAddress = "127.0.0.1:8428";
@@ -42,6 +49,13 @@ in
                   scrape_interval = "15s";
                   static_configs = [{
                     targets = [ "127.0.0.1:8428" ];
+                  }];
+                }
+                {
+                  job_name = "node";
+                  scrape_interval = "15s";
+                  static_configs = [{
+                    targets = [ "127.0.0.1:9100" ];
                   }];
                 }
               ];
