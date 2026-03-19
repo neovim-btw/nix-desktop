@@ -25,13 +25,6 @@ in
       };
     };
 
-    networking.firewall = {
-      allowedTCPPorts = [ 7880 7881 ];
-      allowedUDPPorts = [ 7882 ];
-      allowedUDPPortRanges = [
-        { from = 50000; to = 51000; }
-      ];
-    };
 
     services.lk-jwt-service = {
       enable = true;

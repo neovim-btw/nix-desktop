@@ -37,10 +37,5 @@ in
       '';
     };
 
-    networking.firewall = {
-      allowedTCPPorts = [ 3478 5349 ];
-      allowedUDPPorts = [ 3478 5349 ];
-      allowedUDPPortRanges = [{ from = 49152; to = 49262; }];
-    };
   };
 }

@@ -51,6 +51,7 @@
       ./modules/gaming/gaming.nix
 
       ./modules/server/minecraft-server.nix
+      ./modules/server/firewall.nix
       ./modules/server/cache-builder.nix
       ./modules/server/caddy.nix
       ./modules/server/conduit.nix

@@ -61,5 +61,4 @@
     blocktime = 3600;
   };
   security.doas.enable = true;
-  networking.firewall.allowedTCPPorts = [ 80 443 ];
 }
