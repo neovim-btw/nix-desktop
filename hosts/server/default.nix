@@ -57,7 +57,6 @@
 
   services.sshguard = {
     enable = true;
-    backend = "nftables";
     services = [ "sshd" ];
     attack_threshold = 10;
     blocktime = 3600;
