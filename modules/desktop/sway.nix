@@ -2,7 +2,17 @@
 
 let
   cfg = config.roles.desktop;
-  gruvbox = theme.gruvbox;
+  c = theme.hex;
+  raw = theme.raw;
+  ui = theme.ui;
+
+  # Helper for sway window colors
+  mkWindowColors = { border, bg ? ui.bg, text ? ui.fg }: {
+    inherit border text;
+    background = bg;
+    indicator = border;
+    childBorder = border;
+  };
 in
 {
   config = lib.mkIf cfg {
@@ -63,16 +73,16 @@ in
       settings = {
         font = "TerminessNerdFontMono";
         font-size = 12;
-        background-color = "#${gruvbox.bg0_hard}";
-        text-color = "#${gruvbox.fg1}";
-        selection-color = "#${gruvbox.fg0}";
-        selection-background = "#${gruvbox.bg2}";
+        background-color = ui.bg;
+        text-color = ui.fg;
+        selection-color = c.fg0;
+        selection-background = ui.border;
         prompt-text = " run: ";
-        prompt-color = "#${gruvbox.fg2}";
-        input-color = "#${gruvbox.fg1}";
-        input-background = "#${gruvbox.bg0_hard}";
+        prompt-color = c.fg2;
+        input-color = ui.fg;
+        input-background = ui.bg;
         border-width = 1;
-        border-color = "#${gruvbox.bg2}";
+        border-color = ui.border;
         outline-width = 0;
         width = 800;
         height = 400;
@@ -105,35 +115,11 @@ in
         };
 
         colors = {
-          background = "#${gruvbox.bg0_hard}";
-          focused = {
-            border      = "#${gruvbox.bg3}";
-            background  = "#${gruvbox.bg0_hard}";
-            text        = "#${gruvbox.fg1}";
-            indicator   = "#${gruvbox.bg3}";
-            childBorder = "#${gruvbox.bg3}";
-          };
-          unfocused = {
-            border      = "#${gruvbox.bg2}";
-            background  = "#${gruvbox.bg0_hard}";
-            text        = "#${gruvbox.fg1}";
-            indicator   = "#${gruvbox.bg2}";
-            childBorder = "#${gruvbox.bg2}";
-          };
-          focusedInactive = {
-            border      = "#${gruvbox.bg2}";
-            background  = "#${gruvbox.bg0_hard}";
-            text        = "#${gruvbox.fg1}";
-            indicator   = "#${gruvbox.bg2}";
-            childBorder = "#${gruvbox.bg2}";
-          };
-          urgent = {
-            border      = "#${gruvbox.bg3}";
-            background  = "#${gruvbox.bg0_hard}";
-            text        = "#${gruvbox.fg1}";
-            indicator   = "#${gruvbox.bg3}";
-            childBorder = "#${gruvbox.bg3}";
-          };
+          background = ui.bg;
+          focused        = mkWindowColors { border = ui.borderFocused; };
+          unfocused      = mkWindowColors { border = ui.border; };
+          focusedInactive = mkWindowColors { border = ui.border; };
+          urgent         = mkWindowColors { border = ui.borderFocused; };
         };
 
         gaps = {
@@ -156,7 +142,7 @@ in
           "${mod}+Return" = "exec footclient";
           "${mod}+d"      = "exec tofi-drun";
 
-          "${mod}+Escape" = "exec waylock -ignore-empty-password -init-color 0x${gruvbox.bg0_hard} -input-color 0x${gruvbox.bg0_hard} -fail-color 0x${gruvbox.bg3}";
+          "${mod}+Escape" = "exec waylock -ignore-empty-password -init-color 0x${raw.bg0_hard} -input-color 0x${raw.bg0_hard} -fail-color 0x${raw.bg3}";
 
           "${mod}+Shift+r" = "reload";
           "${mod}+Shift+e" = "exec swaymsg exit";
@@ -237,16 +223,12 @@ in
         };
 
         output = {
-          "*" = {
-            bg = "#${gruvbox.bg0_hard} solid_color";
-          };
+          "*".bg = "${ui.bg} solid_color";
           "DP-2" = {
             mode = "2560x1440@164.834Hz";
             position = "0 0";
           };
-          "HDMI-A-1" = {
-            mode = "3840x2160@120Hz";
-          };
+          "HDMI-A-1".mode = "3840x2160@120Hz";
         };
 
         workspaceOutputAssign = [
