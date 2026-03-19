@@ -25,6 +25,10 @@ in
       };
     };
 
+    networking.firewall.allowedUDPPortRanges = [
+      { from = 50000; to = 51000; }
+    ];
+
     services.lk-jwt-service = {
       enable = true;
       livekitUrl = "wss://livekit.nestor.dns.navy";
