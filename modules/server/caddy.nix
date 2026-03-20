@@ -77,9 +77,13 @@ in
       '';
       virtualHosts."files.nestor.dns.navy".extraConfig = ''
         import common
-        root * /home/npilosov/files
+        root * /srv/files
         file_server browse
       '';
     };
+
+    systemd.tmpfiles.rules = [
+      "d /srv/files 0755 npilosov users -"
+    ];
   };
 }
