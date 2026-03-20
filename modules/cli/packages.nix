@@ -29,6 +29,7 @@
       distrobox
       dust
       impala
+      imv
       jellyfin-mpv-shim
       p7zip
       sops

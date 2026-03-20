@@ -5,6 +5,17 @@ let
 in
 {
   config = lib.mkIf cfg {
+    services.filebrowser = {
+      enable = true;
+      user = "npilosov";
+      group = "npilosov";
+      settings = {
+        address = "127.0.0.1";
+        port = 8081;
+        root = "/home/npilosov/files";
+      };
+    };
+
     services.caddy = {
       enable = true;
       extraConfig = ''
@@ -74,6 +85,10 @@ in
       virtualHosts."grafana.nestor.dns.navy".extraConfig = ''
         import common
         reverse_proxy http://127.0.0.1:3000
+      '';
+      virtualHosts."files.nestor.dns.navy".extraConfig = ''
+        import common
+        reverse_proxy http://127.0.0.1:8081
       '';
     };
   };
