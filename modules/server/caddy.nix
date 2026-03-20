@@ -84,6 +84,9 @@ in
 
     systemd.tmpfiles.rules = [
       "d /srv/files 0755 npilosov users -"
+      "L+ /srv/files/films - - - - /media/films"
+      "L+ /srv/files/music - - - - /media/music"
+      "L+ /srv/files/downloads - - - - /media/downloads"
     ];
   };
 }
