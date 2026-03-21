@@ -22,66 +22,20 @@
     username = "npilosov";
     theme = import ./modules/theme.nix;
 
-    allModules = [
-      ./modules/core/boot.nix
-      ./modules/core/kernel.nix
-      ./modules/core/containers.nix
-      ./modules/core/networking.nix
-      ./modules/core/nix.nix
-      ./modules/core/sops.nix
-      ./modules/core/timedate.nix
-      ./modules/core/tty.nix
-      ./modules/core/user.nix
-
-      ./modules/cli/git.nix
-      ./modules/cli/nixvim.nix
-      ./modules/cli/packages.nix
-      ./modules/cli/ssh.nix
-      ./modules/cli/zsh.nix
-
-      ./modules/desktop/audio.nix
-      ./modules/desktop/foot.nix
-      ./modules/desktop/fonts.nix
-      ./modules/desktop/kodi.nix
-      ./modules/desktop/mpv.nix
-      ./modules/desktop/qutebrowser.nix
-      ./modules/desktop/sway.nix
-      ./modules/desktop/usb.nix
-
-      ./modules/gaming/gaming.nix
-
-      ./modules/server/minecraft-server.nix
-      ./modules/server/firewall.nix
-      ./modules/server/cache-builder.nix
-      ./modules/server/caddy.nix
-      ./modules/server/conduit.nix
-      ./modules/server/tuwunel.nix
-      ./modules/server/livekit.nix
-      ./modules/server/coturn.nix
-      ./modules/server/harmonia.nix
-      ./modules/server/jellyfin.nix
-      ./modules/server/monitoring.nix
-      ./modules/server/navidrome.nix
-      ./modules/server/transmission.nix
-
-      ./modules/work/openvpn-work.nix
-      ./modules/work/work.nix
-
-      ./modules/roles
-
-      sops-nix.nixosModules.sops
-      home-manager.nixosModules.home-manager
-      {
-        nixpkgs.config.allowUnfree = true;
-        home-manager.useGlobalPkgs = true;
-        home-manager.useUserPackages = true;
-        home-manager.extraSpecialArgs = { inherit nixvim theme username; };
-      }
-    ];
-
     mkSystem = hostPath: nixpkgs.lib.nixosSystem {
       inherit system;
-      modules = allModules ++ [ hostPath ];
+      modules = [
+        ./modules
+        hostPath
+        sops-nix.nixosModules.sops
+        home-manager.nixosModules.home-manager
+        {
+          nixpkgs.config.allowUnfree = true;
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          home-manager.extraSpecialArgs = { inherit nixvim theme username; };
+        }
+      ];
       specialArgs = { inherit nixvim theme username nixos-hardware; };
     };
   in {

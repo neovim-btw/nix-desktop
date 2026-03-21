@@ -29,9 +29,7 @@ in
 
     services.matrix-conduit = {
       enable = true;
-      settings.global = {
-        server_name = "matrix.nestor.dns.navy";
-      };
+      settings.global.server_name = "matrix.nestor.dns.navy";
     };
 
     systemd.services.conduit.serviceConfig.Environment = [

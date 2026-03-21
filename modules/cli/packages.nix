@@ -3,7 +3,6 @@
 {
   services.flatpak.enable = false;
   services.speechd.enable = false;
-  services.fwupd.enable = true;
 
   home-manager.users.${username} = {
     programs.rtorrent.enable = true;

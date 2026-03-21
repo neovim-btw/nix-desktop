@@ -5,14 +5,12 @@ let
 in
 {
   config = lib.mkIf cfg {
+    users.users.${username}.extraGroups = [ "input" ];
+
     home-manager.users.${username} = {
       programs.kodi = {
         enable = true;
-        package = pkgs.kodi-wayland.withPackages (p: with p; [
-        ]);
-
-        settings = {
-        };
+        package = pkgs.kodi-wayland.withPackages (p: [ p.joystick p.jellyfin ]);
 
         sources = {
           video = {

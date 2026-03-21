@@ -54,6 +54,7 @@ in
       autotiling-rs
       wl-clipboard
       waylock
+      wine64Packages.wayland
     ];
 
     systemd.user.sessionVariables = {

@@ -1,15 +1,27 @@
 { lib, ... }:
-
 {
   options.roles = {
-    desktop = lib.mkEnableOption "desktop environment (Sway, foot, audio, fonts)";
-    workstation = lib.mkEnableOption "workstation tools (dev tools, direnv, work packages)";
-    gaming = lib.mkEnableOption "gaming (Steam, emulators, gamemode)";
-    mediaCenter = lib.mkEnableOption "media center (Kodi)";
     server = lib.mkEnableOption "server base (SSH hardening, headless)";
     mediaServer = lib.mkEnableOption "media server (Jellyfin, Navidrome, Transmission)";
     matrix = lib.mkEnableOption "Matrix server (Conduit, Coturn)";
     matrixTuwunel = lib.mkEnableOption "Matrix server (Tuwunel) - testing";
     nixCache = lib.mkEnableOption "Nix binary cache (Harmonia, cache-builder)";
   };
+
+  imports = [
+    ./cache-builder.nix
+    ./caddy.nix
+    ./conduit.nix
+    ./coturn.nix
+    ./firewall.nix
+    ./harmonia.nix
+    ./jellyfin.nix
+    ./livekit.nix
+    ./media-shared.nix
+    ./minecraft-server.nix
+    ./monitoring.nix
+    ./navidrome.nix
+    ./transmission.nix
+    ./tuwunel.nix
+  ];
 }

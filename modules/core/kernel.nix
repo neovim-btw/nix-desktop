@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 
 {
-  boot.kernelPackages = pkgs.linuxPackages;
+  boot.kernelPackages = pkgs.linuxPackages_6_18;
   boot.extraModulePackages = with config.boot.kernelPackages; [ amneziawg ];
 
   boot.kernelParams = [

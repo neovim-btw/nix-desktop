@@ -17,7 +17,7 @@ in
       settings = {
         download-dir = "/media/downloads";
         incomplete-dir-enabled = false;
-        rpc-bind-address = "127.0.0.1";
+        rpc-bind-address = "0.0.0.0";
         rpc-port = 9091;
         rpc-host-whitelist-enabled = false;
         rpc-authentication-required = true;
