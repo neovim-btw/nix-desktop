@@ -12,7 +12,6 @@
     programs.eza.enable = true;
     programs.fastfetch.enable = true;
     programs.jq.enable = true;
-    programs.lf.enable = true;
     programs.ripgrep.enable = true;
 
     programs.tealdeer = {
