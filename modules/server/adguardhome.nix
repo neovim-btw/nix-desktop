@@ -68,69 +68,11 @@ in
         };
 
         filters = [
-          # Ads
           {
             enabled = true;
-            url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt";
-            name = "AdGuard DNS filter";
+            url = "https://big.oisd.nl/domainswild";
+            name = "OISD Big";
             id = 1;
-          }
-          {
-            enabled = true;
-            url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_2.txt";
-            name = "AdAway";
-            id = 2;
-          }
-          {
-            enabled = true;
-            url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts";
-            name = "StevenBlack Unified";
-            id = 3;
-          }
-          # Privacy & Tracking
-          {
-            enabled = true;
-            url = "https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_general.txt";
-            name = "EasyPrivacy";
-            id = 4;
-          }
-          {
-            enabled = true;
-            url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_4.txt";
-            name = "AdGuard Tracking Protection";
-            id = 5;
-          }
-          {
-            enabled = true;
-            url = "https://raw.githubusercontent.com/crazy-max/WindowsSpyBlocker/master/data/hosts/spy.txt";
-            name = "WindowsSpyBlocker";
-            id = 6;
-          }
-          # Malware & Security
-          {
-            enabled = true;
-            url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_8.txt";
-            name = "NoCoin (crypto mining)";
-            id = 7;
-          }
-          {
-            enabled = true;
-            url = "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/Alternate%20versions%20Anti-Malware%20List/AntiMalwareHosts.txt";
-            name = "Dandelion Sprout Anti-Malware";
-            id = 8;
-          }
-          {
-            enabled = true;
-            url = "https://urlhaus.abuse.ch/downloads/hostfile/";
-            name = "URLhaus Malware";
-            id = 9;
-          }
-          # Annoyances
-          {
-            enabled = true;
-            url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_14.txt";
-            name = "AdGuard Annoyances";
-            id = 10;
           }
         ];
 
@@ -140,7 +82,47 @@ in
           safe_search.enabled = false;
         };
 
-        user_rules = [];
+        user_rules = [
+          # Yandex tracking
+          "||mc.yandex.ru^"
+          "||yandexadexchange.net^"
+          "||an.yandex.ru^"
+          "||adfox.yandex.ru^"
+          "||banners.adfox.ru^"
+          "||metrika.yandex.ru^"
+          "||metrika.yandex.com^"
+          "||appmetrica.yandex.ru^"
+          "||appmetrica.yandex.com^"
+          "||report.appmetrica.yandex.net^"
+          "||mobile.yandex.net^"
+          "||awaps.yandex.ru^"
+          "||awaps.yandex.net^"
+          # TikTok tracking
+          "||analytics.tiktok.com^"
+          "||log.tiktokv.com^"
+          "||log16-normal-c-useast1a.tiktokv.com^"
+          "||mon.tiktokv.com^"
+          "||tiktokcdn-us.com^"
+          "||ibytedtos.com^"
+          "||byteoversea.com^"
+          "||ibyteimg.com^"
+          "||pstatp.com^"
+          "||ixigua.com^"
+          "||muscdn.com^"
+          "||bytedance.com^"
+          "||byteimg.com^"
+          # Yahoo tracking
+          "||analytics.yahoo.com^"
+          "||log.fc.yahoo.com^"
+          "||ups.analytics.yahoo.com^"
+          "||gemini.yahoo.com^"
+          "||ads.yahoo.com^"
+          "||advertising.yahoo.com^"
+          "||adserver.yahoo.com^"
+          "||partnerads.ysm.yahoo.com^"
+          "||beap.gemini.yahoo.com^"
+          "||geo.yahoo.com^"
+        ];
       };
     };
 
