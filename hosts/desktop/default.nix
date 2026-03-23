@@ -18,4 +18,10 @@
     gaming = true;
     mediaCenter = true;
   };
+
+  # AmneziaWG with geo-routing (Russia direct, rest via VPN)
+  services.amneziawg-client = {
+    enable = true;
+    privateKeySecret = "awg-private-key-desktop";
+  };
 }

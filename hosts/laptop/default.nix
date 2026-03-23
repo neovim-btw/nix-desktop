@@ -14,4 +14,10 @@
     desktop = true;
     workstation = true;
   };
+
+  # AmneziaWG with geo-routing
+  services.amneziawg-client = {
+    enable = true;
+    privateKeySecret = "awg-private-key-laptop";
+  };
 }

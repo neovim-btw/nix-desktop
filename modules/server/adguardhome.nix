@@ -86,6 +86,18 @@ in
             name = "AdGuard Tracking Protection";
             id = 3;
           }
+          {
+            enabled = true;
+            url = "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro.txt";
+            name = "HaGeZi Pro";
+            id = 4;
+          }
+          {
+            enabled = true;
+            url = "https://raw.githubusercontent.com/d3ward/toolz/master/src/d3host.txt";
+            name = "d3ward";
+            id = 5;
+          }
         ];
 
         filtering = {
