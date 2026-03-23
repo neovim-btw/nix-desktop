@@ -76,14 +76,5 @@ in
       };
     };
 
-    services.caddy.virtualHosts."adguard.nestor.dns.navy".extraConfig = ''
-      import common
-      reverse_proxy http://127.0.0.1:3380
-    '';
-
-    # DoH endpoint - Caddy terminates TLS, proxies to AdGuard Home
-    services.caddy.virtualHosts."dns.nestor.dns.navy".extraConfig = ''
-      reverse_proxy /dns-query http://127.0.0.1:3380
-    '';
   };
 }

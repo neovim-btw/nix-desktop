@@ -78,6 +78,13 @@ in
         root * /srv/files
         file_server browse
       '';
+      virtualHosts."adguard.nestor.dns.navy".extraConfig = lib.mkIf config.roles.adguardhome ''
+        import common
+        reverse_proxy http://127.0.0.1:3380
+      '';
+      virtualHosts."dns.nestor.dns.navy".extraConfig = lib.mkIf config.roles.adguardhome ''
+        reverse_proxy /dns-query http://127.0.0.1:3380
+      '';
     };
 
     systemd.tmpfiles.rules = [
