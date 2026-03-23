@@ -9,11 +9,10 @@ in
       enable = true;
       openFirewall = true;
       mutableSettings = false;
+      host = "127.0.0.1";
+      port = 3380;
 
       settings = {
-        http = {
-          address = "127.0.0.1:3380";
-        };
 
         dns = {
           bind_hosts = [ "0.0.0.0" ];
