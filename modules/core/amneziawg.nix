@@ -8,6 +8,7 @@ let
     [Interface]
     PrivateKey = PLACEHOLDER_KEY
     Address = ${cfg.address}
+    DNS = ${cfg.dns}
     MTU = 1420
     Jc = ${toString cfg.jc}
     Jmin = ${toString cfg.jmin}
@@ -35,6 +36,12 @@ in
       type = lib.types.str;
       default = "awg-private-key";
       description = "Name of sops secret containing the private key";
+    };
+
+    dns = lib.mkOption {
+      type = lib.types.str;
+      default = "95.165.80.161";
+      description = "DNS server (AdGuard Home public IP)";
     };
 
     address = lib.mkOption {
