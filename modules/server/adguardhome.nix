@@ -90,7 +90,7 @@ in
           # Privacy & Tracking
           {
             enabled = true;
-            url = "https://v.firebog.net/hosts/Easyprivacy.txt";
+            url = "https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_general.txt";
             name = "EasyPrivacy";
             id = 4;
           }
