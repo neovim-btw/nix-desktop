@@ -15,7 +15,7 @@ in
       settings = {
 
         dns = {
-          bind_hosts = [ "0.0.0.0" ];
+          bind_hosts = [ "192.168.1.167" ];
           port = 53;
 
           upstream_dns = [
