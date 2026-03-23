@@ -67,6 +67,7 @@ in
         };
 
         filters = [
+          # Ads
           {
             enabled = true;
             url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt";
@@ -76,20 +77,59 @@ in
           {
             enabled = true;
             url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_2.txt";
-            name = "AdAway Default Blocklist";
+            name = "AdAway";
             id = 2;
           }
           {
             enabled = true;
             url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts";
-            name = "StevenBlack";
+            name = "StevenBlack Unified";
             id = 3;
           }
+          # Privacy & Tracking
           {
             enabled = true;
             url = "https://v.firebog.net/hosts/Easyprivacy.txt";
             name = "EasyPrivacy";
             id = 4;
+          }
+          {
+            enabled = true;
+            url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_4.txt";
+            name = "AdGuard Tracking Protection";
+            id = 5;
+          }
+          {
+            enabled = true;
+            url = "https://raw.githubusercontent.com/crazy-max/WindowsSpyBlocker/master/data/hosts/spy.txt";
+            name = "WindowsSpyBlocker";
+            id = 6;
+          }
+          # Malware & Security
+          {
+            enabled = true;
+            url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_8.txt";
+            name = "NoCoin (crypto mining)";
+            id = 7;
+          }
+          {
+            enabled = true;
+            url = "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/Alternate%20versions%20Anti-Malware%20List/AntiMalwareHosts.txt";
+            name = "Dandelion Sprout Anti-Malware";
+            id = 8;
+          }
+          {
+            enabled = true;
+            url = "https://urlhaus.abuse.ch/downloads/hostfile/";
+            name = "URLhaus Malware";
+            id = 9;
+          }
+          # Annoyances
+          {
+            enabled = true;
+            url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_14.txt";
+            name = "AdGuard Annoyances";
+            id = 10;
           }
         ];
 
