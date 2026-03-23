@@ -6,11 +6,12 @@ in
 {
   config = lib.mkIf cfg {
     # ACME cert for DoT - use Caddy's internal ACME
-    # Caddy automatically gets certs; we symlink them for AdGuard Home
+    # Caddy automatically gets certs; copy them for AdGuard Home
     systemd.services.adguardhome-cert-setup = {
       description = "Setup AdGuard Home TLS certificates from Caddy";
       wantedBy = [ "adguardhome.service" ];
       before = [ "adguardhome.service" ];
+      after = [ "caddy.service" ];
       serviceConfig = {
         Type = "oneshot";
         RemainAfterExit = true;
@@ -21,8 +22,7 @@ in
         if [ -d "$CADDY_CERT_DIR" ]; then
           cp "$CADDY_CERT_DIR/dns.nestor.dns.navy.crt" /var/lib/adguardhome-certs/fullchain.pem
           cp "$CADDY_CERT_DIR/dns.nestor.dns.navy.key" /var/lib/adguardhome-certs/key.pem
-          chown -R adguardhome:adguardhome /var/lib/adguardhome-certs
-          chmod 600 /var/lib/adguardhome-certs/*.pem
+          chmod 644 /var/lib/adguardhome-certs/*.pem
         fi
       '';
     };
