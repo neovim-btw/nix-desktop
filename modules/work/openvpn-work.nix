@@ -34,7 +34,6 @@ let
         ${pkgs.systemd}/bin/resolvectl dns "$dev" "''${dns_servers[@]}"
       fi
 
-      # Prefix domains with ~ for split DNS (only these domains use VPN DNS)
       if ((''${#search_domains[@]})); then
         split_domains=()
         for d in "''${search_domains[@]}"; do
@@ -43,7 +42,6 @@ let
         ${pkgs.systemd}/bin/resolvectl domain "$dev" "''${split_domains[@]}"
       fi
 
-      # Don't make VPN the default DNS route (split DNS)
       ${pkgs.systemd}/bin/resolvectl default-route "$dev" false
     else
       ${pkgs.systemd}/bin/resolvectl revert "$dev"
@@ -87,7 +85,6 @@ in
       owner = config.users.users.npilosov.name;
     };
 
-    # Allow running openvpn without password prompt
     security.polkit.extraConfig = ''
       polkit.addRule(function(action, subject) {
         if (action.id === "org.freedesktop.systemd1.manage-units" &&

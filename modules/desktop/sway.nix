@@ -6,7 +6,6 @@ let
   raw = theme.raw;
   ui = theme.ui;
 
-  # Helper for sway window colors
   mkWindowColors = { border, bg ? ui.bg, text ? ui.fg }: {
     inherit border text;
     background = bg;
@@ -72,7 +71,7 @@ in
     programs.tofi = {
       enable = true;
       settings = {
-        font = "TerminessNerdFontMono";
+        font = "Adwaita Mono";
         font-size = 12;
         background-color = ui.bg;
         text-color = ui.fg;
@@ -111,8 +110,8 @@ in
         menu = "tofi-drun";
 
         fonts = {
-          names = [ "TerminessNerdFontMono" ];
-          size = 12.0;
+          names = [ "Adwaita Mono" ];
+          size = 11.0;
         };
 
         colors = {

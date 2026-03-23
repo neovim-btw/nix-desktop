@@ -14,7 +14,7 @@ in
 
       settings = {
         main = {
-          font = "TerminessNerdFontMono:size=15:antialias=false";
+          font = "Adwaita Mono:size=12";
           term = "xterm";
           dpi-aware = "no";
         };

@@ -6,6 +6,7 @@
     matrix = lib.mkEnableOption "Matrix server (Conduit, Coturn)";
     matrixTuwunel = lib.mkEnableOption "Matrix server (Tuwunel) - testing";
     nixCache = lib.mkEnableOption "Nix binary cache (Harmonia, cache-builder)";
+    adguardhome = lib.mkEnableOption "AdGuard Home DNS with DoT/DoH";
   };
 
   imports = [
@@ -21,6 +22,7 @@
     ./minecraft-server.nix
     ./monitoring.nix
     ./navidrome.nix
+    ./adguardhome.nix
     ./transmission.nix
     ./tuwunel.nix
   ];

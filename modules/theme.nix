@@ -43,13 +43,10 @@ let
 
   withHash = builtins.mapAttrs (_: c: "#${c}") palette;
 in {
-  # Raw colors without # (for foot, waylock)
   raw = palette;
 
-  # Colors with # prefix (for most apps)
   hex = withHash;
 
-  # Semantic UI colors
   ui = with withHash; {
     bg = bg0_hard;
     fg = fg1;
@@ -62,7 +59,6 @@ in {
     error = red;
   };
 
-  # Terminal 16-color palette
   terminal = {
     bg = palette.bg0_hard;
     fg = palette.fg1;
