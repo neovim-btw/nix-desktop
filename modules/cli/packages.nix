@@ -25,6 +25,7 @@
       amneziawg-go
       amneziawg-tools
       distrobox
+      dnsutils
       dust
       impala
       imv

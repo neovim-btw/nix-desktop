@@ -42,8 +42,9 @@ in
 
           upstream_dns = [
             "tls://dns.quad9.net"
-            "tls://dns.quad9.net:853"
             "https://dns.quad9.net/dns-query"
+            "tls://1.1.1.1"  # Cloudflare
+            "tls://8.8.8.8"  # Google
           ];
 
           bootstrap_dns = [
