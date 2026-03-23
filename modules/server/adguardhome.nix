@@ -74,6 +74,18 @@ in
             name = "OISD Big";
             id = 1;
           }
+          {
+            enabled = true;
+            url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt";
+            name = "AdGuard DNS filter";
+            id = 2;
+          }
+          {
+            enabled = true;
+            url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_4.txt";
+            name = "AdGuard Tracking Protection";
+            id = 3;
+          }
         ];
 
         filtering = {
