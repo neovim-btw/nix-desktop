@@ -78,6 +78,12 @@ in
       default = true;
       description = "Route Russian IPs directly, everything else through VPN";
     };
+
+    bypassIPs = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [];
+      description = "Additional IPs/CIDRs to route directly (e.g., work VPN endpoint)";
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -134,6 +140,14 @@ in
                   ip route add "$cidr" via $DEFAULT_GW dev $DEFAULT_IF 2>/dev/null || true
                 done
             echo "Russian IPs routed directly"
+          ''}
+
+          ${lib.optionalString (cfg.bypassIPs != []) ''
+            # Route additional IPs directly (e.g., work VPN)
+            ${lib.concatMapStringsSep "\n" (ip: ''
+              ip route add ${ip} via $DEFAULT_GW dev $DEFAULT_IF 2>/dev/null || true
+            '') cfg.bypassIPs}
+            echo "Additional bypass IPs routed directly"
           ''}
 
           # Default route via VPN (using two /1 routes to override default)

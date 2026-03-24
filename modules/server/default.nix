@@ -7,11 +7,13 @@
     matrixTuwunel = lib.mkEnableOption "Matrix server (Tuwunel) - testing";
     nixCache = lib.mkEnableOption "Nix binary cache (Harmonia, cache-builder)";
     adguardhome = lib.mkEnableOption "AdGuard Home DNS with DoT/DoH";
+    yggdrasil-dns = lib.mkEnableOption "Yggdrasil DNS rewrites (*.ygg -> server)";
   };
 
   imports = [
     ./cache-builder.nix
     ./caddy.nix
+    ./caddy-ygg.nix
     ./conduit.nix
     ./coturn.nix
     ./firewall.nix
@@ -25,5 +27,6 @@
     ./adguardhome.nix
     ./transmission.nix
     ./tuwunel.nix
+    ./yggdrasil-dns.nix
   ];
 }

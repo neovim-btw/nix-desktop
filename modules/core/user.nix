@@ -6,7 +6,7 @@
   users.users.${username} = {
     isNormalUser = true;
     description = username;
-    extraGroups = [ "wheel" "seat" "systemd-journal" ];
+    extraGroups = [ "wheel" "systemd-journal" ];
     hashedPasswordFile = config.sops.secrets.user-password-hash.path;
     shell = pkgs.zsh;
     openssh.authorizedKeys.keys = [
