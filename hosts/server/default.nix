@@ -16,6 +16,7 @@
     matrixTuwunel = true;
     nixCache = true;
     adguardhome = true;
+    yggdrasil.enable = true;
   };
 
   boot.kernelPackages = lib.mkForce pkgs.linuxPackages;
