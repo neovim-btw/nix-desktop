@@ -5,6 +5,24 @@ let
 in
 {
   config = lib.mkIf cfg {
+    # Disable DynamicUser to fix state directory issues with mutableSettings=false
+    systemd.services.adguardhome.serviceConfig = {
+      DynamicUser = lib.mkForce false;
+      User = "adguardhome";
+      Group = "adguardhome";
+    };
+    users.users.adguardhome = {
+      isSystemUser = true;
+      group = "adguardhome";
+      home = "/var/lib/AdGuardHome";
+    };
+    users.groups.adguardhome = {};
+
+    # Ensure state directory exists with correct ownership
+    systemd.tmpfiles.rules = [
+      "d /var/lib/AdGuardHome 0700 adguardhome adguardhome -"
+    ];
+
     # ACME cert for DoT - use Caddy's internal ACME
     # Caddy automatically gets certs; copy them for AdGuard Home
     systemd.services.adguardhome-cert-setup = {
