@@ -26,11 +26,9 @@ in
     peers = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [
-        # Europe
         "tls://ygg.mkg20001.io:443"
         "tls://fi1.servers.devices.cwinfo.net:61995"
         "tls://de-fsn-1.peer.v4.yggdrasil.chaz6.com:6696"
-        # Russia
         "tls://ygg.loskiq.dev:17314"
         "tls://ygg-msk-1.averyan.ru:8362"
       ];
@@ -60,16 +58,13 @@ in
       };
     };
 
-    # Ensure yggdrasil interface is up before network-dependent services
     systemd.services.yggdrasil = {
       wants = [ "network-online.target" ];
       after = [ "network-online.target" ];
     };
 
-    # Helper to get your address after first boot
     environment.systemPackages = [ pkgs.yggdrasil ];
 
-    # Configure DNS for .ygg domains via Yggdrasil
     systemd.services.yggdrasil-dns = lib.mkIf (cfg.dnsServer != null) {
       description = "Configure DNS routing for .ygg domains";
       wantedBy = [ "multi-user.target" ];
@@ -80,14 +75,12 @@ in
         RemainAfterExit = true;
       };
       script = ''
-        # Wait for ygg0 interface
         for i in $(seq 1 30); do
           if ${pkgs.iproute2}/bin/ip link show ygg0 &>/dev/null; then
             break
           fi
           sleep 1
         done
-        # Set DNS server and routing domain for ygg0 interface
         ${pkgs.systemd}/bin/resolvectl dns ygg0 ${cfg.dnsServer}
         ${pkgs.systemd}/bin/resolvectl domain ygg0 "~ygg"
       '';

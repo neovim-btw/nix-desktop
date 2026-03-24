@@ -11,8 +11,6 @@ in
 {
   config = lib.mkIf (cfg && config.roles.server) {
     services.caddy = {
-      # HTTP-only for Yggdrasil (encryption at network layer)
-      # Use http:// prefix to disable automatic HTTPS
       virtualHosts."http://transmission.ygg".extraConfig = ''
         bind ${yggAddr}
         import common

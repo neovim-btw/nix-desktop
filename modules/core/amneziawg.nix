@@ -3,7 +3,6 @@
 let
   cfg = config.services.amneziawg-client;
 
-  # Generate awg config file
   awgConfig = pkgs.writeText "awg0.conf" ''
     [Interface]
     PrivateKey = PLACEHOLDER_KEY
@@ -62,7 +61,6 @@ in
       description = "Server public key";
     };
 
-    # AWG obfuscation parameters
     jc = lib.mkOption { type = lib.types.int; default = 5; };
     jmin = lib.mkOption { type = lib.types.int; default = 49; };
     jmax = lib.mkOption { type = lib.types.int; default = 998; };
@@ -111,28 +109,22 @@ in
         ExecStart = pkgs.writeShellScript "awg-up" ''
           set -e
 
-          # Clean up any existing interface
           ip link del awg0 2>/dev/null || true
 
-          # Create config with actual private key
           CONFIG_DIR=$(mktemp -d)
           PRIVATE_KEY=$(cat ${config.sops.secrets.${cfg.privateKeySecret}.path})
           sed "s|PLACEHOLDER_KEY|$PRIVATE_KEY|" ${awgConfig} > $CONFIG_DIR/awg0.conf
           chmod 600 $CONFIG_DIR/awg0.conf
 
-          # Bring up interface
           awg-quick up $CONFIG_DIR/awg0.conf
 
-          # Get default gateway
           DEFAULT_GW=$(ip route | grep "^default" | head -1 | awk '{print $3}')
           DEFAULT_IF=$(ip route | grep "^default" | head -1 | awk '{print $5}')
 
-          # Add route to VPN endpoint via default gateway
           ENDPOINT_IP="${lib.head (lib.splitString ":" cfg.endpoint)}"
           ip route add $ENDPOINT_IP via $DEFAULT_GW dev $DEFAULT_IF 2>/dev/null || true
 
           ${lib.optionalString cfg.bypassRussia ''
-            # Fetch Russian IP ranges and route them directly
             echo "Fetching Russian IP ranges..."
             curl -s "https://stat.ripe.net/data/country-resource-list/data.json?resource=RU" \
               | jq -r '.data.resources.ipv4[]' \
@@ -143,18 +135,15 @@ in
           ''}
 
           ${lib.optionalString (cfg.bypassIPs != []) ''
-            # Route additional IPs directly (e.g., work VPN)
             ${lib.concatMapStringsSep "\n" (ip: ''
               ip route add ${ip} via $DEFAULT_GW dev $DEFAULT_IF 2>/dev/null || true
             '') cfg.bypassIPs}
             echo "Additional bypass IPs routed directly"
           ''}
 
-          # Default route via VPN (using two /1 routes to override default)
           ip route add 0.0.0.0/1 dev awg0
           ip route add 128.0.0.0/1 dev awg0
 
-          # Cleanup temp config
           rm -rf $CONFIG_DIR
 
           echo "AmneziaWG connected"

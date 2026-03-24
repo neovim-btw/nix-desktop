@@ -54,7 +54,6 @@ in
         yamlfmt
         go
         rsync
-        opencode
         nmap
         traceroute
         netcat

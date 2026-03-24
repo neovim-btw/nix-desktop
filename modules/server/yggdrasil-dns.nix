@@ -8,7 +8,6 @@ let
   cfg = config.roles.yggdrasil-dns;
   yggAddr = config.roles.yggdrasil.address;
 
-  # All services available via *.ygg
   services = [
     "transmission"
     "navidrome"
@@ -23,7 +22,6 @@ let
     "heimdall"
   ];
 
-  # Generate rewrites: foo.ygg -> server's yggdrasil address
   dnsRewrites = map (name: {
     domain = "${name}.ygg";
     answer = yggAddr;
@@ -50,16 +48,13 @@ in
       }
     ];
 
-    # Bind AdGuard to Yggdrasil interface
     services.adguardhome.settings.dns.bind_hosts = lib.mkForce [
-      "192.168.1.167" # LAN (keep for local devices)
-      yggAddr # Yggdrasil mesh
+      "192.168.1.167"
+      yggAddr
     ];
 
-    # DNS rewrites for *.ygg -> server
     services.adguardhome.settings.dns.rewrites = dnsRewrites;
 
-    # Ensure .ygg queries aren't blocked by filters
     services.adguardhome.settings.user_rules = lib.mkAfter [
       "@@||*.ygg^"
     ];

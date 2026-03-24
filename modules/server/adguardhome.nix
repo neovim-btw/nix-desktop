@@ -5,7 +5,6 @@ let
 in
 {
   config = lib.mkIf cfg {
-    # Disable DynamicUser to fix state directory issues with mutableSettings=false
     systemd.services.adguardhome.serviceConfig = {
       DynamicUser = lib.mkForce false;
       User = "adguardhome";
@@ -18,13 +17,10 @@ in
     };
     users.groups.adguardhome = {};
 
-    # Ensure state directory exists with correct ownership
     systemd.tmpfiles.rules = [
       "d /var/lib/AdGuardHome 0700 adguardhome adguardhome -"
     ];
 
-    # ACME cert for DoT - use Caddy's internal ACME
-    # Caddy automatically gets certs; copy them for AdGuard Home
     systemd.services.adguardhome-cert-setup = {
       description = "Setup AdGuard Home TLS certificates from Caddy";
       wantedBy = [ "adguardhome.service" ];
@@ -61,8 +57,8 @@ in
           upstream_dns = [
             "tls://dns.quad9.net"
             "https://dns.quad9.net/dns-query"
-            "tls://1.1.1.1"  # Cloudflare
-            "tls://8.8.8.8"  # Google
+            "tls://1.1.1.1"
+            "tls://8.8.8.8"
           ];
 
           bootstrap_dns = [
@@ -78,7 +74,7 @@ in
         tls = {
           enabled = true;
           server_name = "dns.nestor.dns.navy";
-          port_https = 0; # DoH handled by Caddy
+          port_https = 0;
           port_dns_over_tls = 853;
           port_dns_over_quic = 853;
           certificate_path = "/var/lib/adguardhome-certs/fullchain.pem";
@@ -125,7 +121,6 @@ in
         };
 
         user_rules = [
-          # Yandex tracking
           "||mc.yandex.ru^"
           "||yandexadexchange.net^"
           "||an.yandex.ru^"
@@ -139,7 +134,6 @@ in
           "||mobile.yandex.net^"
           "||awaps.yandex.ru^"
           "||awaps.yandex.net^"
-          # TikTok tracking
           "||analytics.tiktok.com^"
           "||log.tiktokv.com^"
           "||log16-normal-c-useast1a.tiktokv.com^"
@@ -153,7 +147,6 @@ in
           "||muscdn.com^"
           "||bytedance.com^"
           "||byteimg.com^"
-          # Yahoo tracking
           "||analytics.yahoo.com^"
           "||log.fc.yahoo.com^"
           "||ups.analytics.yahoo.com^"

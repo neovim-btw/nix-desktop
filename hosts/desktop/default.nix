@@ -23,12 +23,11 @@
     };
   };
 
-  # AmneziaWG with geo-routing (Russia direct, rest via VPN)
   services.amneziawg-client = {
     enable = true;
     privateKeySecret = "awg-private-key-desktop";
     bypassIPs = [
-      "195.246.246.24"  # ovpn-ft.ruform.ru
+      "195.246.246.24"
       "195.246.249.24"
     ];
   };
