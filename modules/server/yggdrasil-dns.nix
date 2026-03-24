@@ -31,8 +31,6 @@ let
 
 in
 {
-  options.roles.yggdrasil-dns = lib.mkEnableOption "Yggdrasil DNS rewrites via AdGuard";
-
   config = lib.mkIf cfg {
     assertions = [
       {

@@ -14,7 +14,6 @@
         "/var/lib/sops-nix"
         "/var/lib/iwd"
         "/var/lib/bluetooth"
-        "/var/lib/yggdrasil"
         "/var/log"
       ];
       files = [
