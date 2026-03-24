@@ -16,7 +16,11 @@
     matrixTuwunel = true;
     nixCache = true;
     adguardhome = true;
-    yggdrasil.enable = true;
+    yggdrasil = {
+      enable = true;
+      address = "201:bd8:eb57:712a:da7a:5ccb:66c2:f7a";
+    };
+    yggdrasil-dns = true;
   };
 
   boot.kernelPackages = lib.mkForce pkgs.linuxPackages;
