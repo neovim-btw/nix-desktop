@@ -17,6 +17,10 @@
     workstation = true;
     gaming = true;
     mediaCenter = true;
+    yggdrasil = {
+      enable = true;
+      dnsServer = "201:bd8:eb57:712a:da7a:5ccb:66c2:f7a";
+    };
   };
 
   # AmneziaWG with geo-routing (Russia direct, rest via VPN)
